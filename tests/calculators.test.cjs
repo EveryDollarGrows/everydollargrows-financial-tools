@@ -61,7 +61,9 @@ eq(p.run({monthly:780,people:3})[1],'$180.00','weekly conversion');
 ok(p.run({monthly:780,people:3})[2].includes('$260.00'),'per person');
 ok(p.run({people:0})[0].includes('Check'),'zero household rejected');
 ok(p.run({people:1.5})[0].includes('Check'),'fractional household rejected');
-const pages=['index.html',...['emergency-fund','debt-payoff','compound-interest','christmas-savings','budget-percentages','grocery-budget','learning-activities'].map(d=>`${d}/index.html`)];
+p=page('unit-price-compare/index.html');eq(p.run({pa:4.8,qa:16,pb:6.6,qb:24,use:48})[1],'Package B','lower unit rate');ok(p.els.detail.textContent.includes('$1.20'),'expected-use difference');eq(p.run({pa:4,qa:2,pb:8,qb:4})[1],'Equal unit prices','tie');eq(p.run({pa:0})[1],'Package A','free package');ok(p.run({qa:0})[0].includes('Check'),'zero quantity rejected');ok(p.run({pa:-1,qa:1})[0].includes('Check'),'negative price rejected');
+p=page('subscription-cost-compare/index.html');eq(p.run({monthly:12,annual:100,months:8})[1],'Monthly payments','eight months');eq(p.run({months:9})[1],'Annual upfront','nine months');ok(p.els.detail.textContent.includes('$8.00'),'cost difference');eq(p.run({monthly:10,annual:120,months:12})[1],'Equal costs','tie');eq(p.run({monthly:0,annual:50,months:12})[1],'Monthly payments','free monthly');ok(p.run({months:0})[0].includes('Check'),'zero months rejected');ok(p.run({monthly:-1,months:1})[0].includes('Check'),'negative cost rejected');ok(p.run({monthly:1.001,months:1})[0].includes('Check'),'sub-cent rejected');
+const pages=['index.html',...['emergency-fund','debt-payoff','compound-interest','christmas-savings','budget-percentages','grocery-budget','learning-activities','unit-price-compare','subscription-cost-compare'].map(d=>`${d}/index.html`)];
 const base='https://everydollargrows.github.io/everydollargrows-financial-tools/';
 const titles=new Set,descriptions=new Set;
 for(const rel of pages){
@@ -87,8 +89,8 @@ for(const rel of pages){
   ok(p.run({[first]:1e99}).join(' ').includes('Check'),`${rel} magnitude rejected`);
  }
 }
-eq(titles.size,8,'unique titles');eq(descriptions.size,8,'unique descriptions');
+eq(titles.size,10,'unique titles');eq(descriptions.size,10,'unique descriptions');
 const sitemap=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
-eq((sitemap.match(/<loc>/g)||[]).length,8,'eight sitemap resources');
+eq((sitemap.match(/<loc>/g)||[]).length,10,'ten sitemap resources');
 for(const rel of pages)ok(sitemap.includes(base+(rel==='index.html'?'':rel.replace('index.html',''))),'sitemap canonical included');
-console.log(`${checks} regression checks passed: seven calculators, edge cases, metadata and navigation.`);
+console.log(`${checks} regression checks passed: nine calculators, edge cases, metadata and navigation.`);

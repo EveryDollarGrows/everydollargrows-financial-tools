@@ -1,6 +1,6 @@
 # EveryDollarGrows Financial Tools
 
-Seven free browser-based financial education calculators, plus short learning activities with worked answers. No account, payment, email signup, external JavaScript or build step is needed. Inputs stay on the page; these static files do not send calculator entries to a server or save them. The hosting provider receives ordinary page requests.
+Nine free browser-based financial education calculators, plus short learning activities with worked answers. No account, payment, email signup, external JavaScript or build step is needed. Inputs stay on the page; these static files do not send calculator entries to a server or save them. The hosting provider receives ordinary page requests.
 
 **[Open the live financial tools](https://everydollargrows.github.io/everydollargrows-financial-tools/)**
 
@@ -13,6 +13,8 @@ Seven free browser-based financial education calculators, plus short learning ac
 | [Christmas savings](https://everydollargrows.github.io/everydollargrows-financial-tools/christmas-savings/) | Weekly deposits needed for a user-defined holiday target and deadline |
 | [Budget percentages](https://everydollargrows.github.io/everydollargrows-financial-tools/budget-percentages/) | How each allocation compares with take-home income, including an overspending warning |
 | [Grocery budget per person](https://everydollargrows.github.io/everydollargrows-financial-tools/grocery-budget/) | Monthly-to-weekly conversion and even per-person comparisons, not a food-cost recommendation |
+| [Unit Price Comparison Calculator](https://everydollargrows.github.io/everydollargrows-financial-tools/unit-price-compare/) | Compare two package prices per matching unit and estimate the difference for a chosen quantity. |
+| [Monthly vs Annual Subscription Calculator](https://everydollargrows.github.io/everydollargrows-financial-tools/subscription-cost-compare/) | Compare upfront annual membership cost with monthly payments for 1–12 months of expected use. |
 
 **[Money learning activities](https://everydollargrows.github.io/everydollargrows-financial-tools/learning-activities/)** provide three estimate–test–explain exercises for teens, adult learners and families, including worked answers. They use fictional amounts so learners need not disclose personal finances.
 
@@ -36,7 +38,7 @@ Run mathematical and document regression checks with `node tests/calculators.tes
 
 ## Search discovery
 
-`sitemap.xml` lists the eight distinct public HTML resources. Each has one self-referencing canonical and a unique title and description. A project-level `robots.txt` is included for reference, but **robots.txt only controls crawlers when served at the origin root** (`https://everydollargrows.github.io/robots.txt`). This project cannot configure that root file. Do not assume the project-level file submits the sitemap. Google/Bing webmaster sitemap submission requires access to the relevant verified property. IndexNow notifications use a verification file scoped to this project directory and do not establish Google discovery, search-engine crawling, indexing or rankings.
+`sitemap.xml` lists the ten distinct public HTML resources. Each has one self-referencing canonical and a unique title and description. A project-level `robots.txt` is included for reference, but **robots.txt only controls crawlers when served at the origin root** (`https://everydollargrows.github.io/robots.txt`). This project cannot configure that root file. Do not assume the project-level file submits the sitemap. Google/Bing webmaster sitemap submission requires access to the relevant verified property. IndexNow notifications use a verification file scoped to this project directory and do not establish Google discovery, search-engine crawling, indexing or rankings.
 
 ## Related EDG resources
 
